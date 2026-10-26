@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 490" role="img" aria-labelledby="title desc">
+<title id="title">Помаранчевий будильник, що дзвонить</title>
+<desc id="desc">Анімований помаранчевий будильник із дзвіночками, які постійно тремтять, і лініями дзвону. Прозорий фон.</desc>
+<defs>
+ <linearGradient id="case" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ffb04b"/><stop offset=".38" stop-color="#ff861d"/><stop offset="1" stop-color="#e75b0b"/></linearGradient>
+ <linearGradient id="bell" x1="0" x2=".85" y1="0" y2="1"><stop stop-color="#ffc16e"/><stop offset=".4" stop-color="#ff8c20"/><stop offset="1" stop-color="#dc4d08"/></linearGradient>
+ <radialGradient id="dial" cx=".35" cy=".3" r=".85"><stop stop-color="#fffdf8"/><stop offset="1" stop-color="#f4e6d8"/></radialGradient>
+ <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<style>
+ @keyframes ring {0%,8%,16%,24%,32%,100%{transform:rotate(0deg)} 4%,12%,20%,28%{transform:rotate(-5deg)} 6%,14%,22%,30%{transform:rotate(5deg)}}
+ @keyframes bellLeft {0%,8%,16%,24%,32%,100%{transform:rotate(0deg)} 4%,12%,20%,28%{transform:rotate(-12deg)} 6%,14%,22%,30%{transform:rotate(10deg)}}
+ @keyframes bellRight {0%,8%,16%,24%,32%,100%{transform:rotate(0deg)} 4%,12%,20%,28%{transform:rotate(12deg)} 6%,14%,22%,30%{transform:rotate(-10deg)}}
+ @keyframes lines {0%,32%,100%{opacity:0;transform:scale(.88)} 4%,10%,18%,26%{opacity:1;transform:scale(1)} 7%,14%,22%,29%{opacity:.35}}
+ #clock {transform-origin:220px 268px;animation:ring 1.8s ease-in-out infinite}
+ #left-bell {transform-origin:128px 113px;animation:bellLeft 1.8s ease-in-out infinite}
+ #right-bell {transform-origin:312px 113px;animation:bellRight 1.8s ease-in-out infinite}
+ .ring-lines {transform-origin:220px 180px;animation:lines 1.8s ease-in-out infinite}
+ @media (prefers-reduced-motion:reduce){#clock,#left-bell,#right-bell,.ring-lines{animation:none}}
+</style>
+<ellipse cx="220" cy="463" rx="147" ry="13" fill="#823b14" opacity=".13" filter="url(#shadow)"/>
+<g id="clock">
+ <!-- feet -->
+ <path d="M122 405 94 449q-5 10 9 13l21 2q9 0 12-10l18-39" fill="url(#case)" stroke="#d96311" stroke-width="6"/>
+ <path d="m286 414 21 42q4 9 13 8l22-4q13-4 6-14l-29-42" fill="url(#case)" stroke="#d96311" stroke-width="6"/>
+ <!-- handle -->
+ <path d="M148 113Q145 46 220 46t72 67" fill="none" stroke="#e46b18" stroke-width="17" stroke-linecap="round"/>
+ <path d="M149 112Q150 52 220 52t71 60" fill="none" stroke="#ffbd6a" stroke-width="8" stroke-linecap="round"/>
+ <!-- bell caps -->
+ <g id="left-bell"><path d="M65 148Q67 86 119 74q56-9 76 49l-5 19q-64-19-125 6Z" fill="url(#bell)" stroke="#e26a18" stroke-width="5"/><path d="M68 146q62-24 123-4" stroke="#c84b10" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="120" cy="73" r="12" fill="#ffac40"/></g>
+ <g id="right-bell"><path d="M245 123q20-58 76-49 52 12 54 74-61-25-125-6Z" fill="url(#bell)" stroke="#e26a18" stroke-width="5"/><path d="M250 142q61-20 123 4" stroke="#c84b10" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="320" cy="73" r="12" fill="#ffac40"/></g>
+ <!-- body -->
+ <circle cx="220" cy="273" r="170" fill="url(#case)" stroke="#dc5e0d" stroke-width="8"/>
+ <circle cx="220" cy="273" r="151" fill="#ffb157" opacity=".75"/>
+ <circle cx="220" cy="273" r="140" fill="url(#dial)" stroke="#ef7b23" stroke-width="7"/>
+ <circle cx="220" cy="273" r="130" fill="none" stroke="#f5d7c1" stroke-width="3"/>
+ <!-- ticks -->
+ <g stroke="#5c4235" stroke-width="6" stroke-linecap="round">
+ <path d="M220 152v17M220 377v17M99 273h17M324 273h17M160 169l9 15M271 362l9 15M116 213l15 9M309 324l15 9M280 169l-9 15M169 362l-9 15M324 213l-15 9M131 324l-15 9"/>
+ </g>
+ <g font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#60463a" text-anchor="middle"><text x="220" y="202">12</text><text x="297" y="282">3</text><text x="220" y="364">6</text><text x="143" y="282">9</text></g>
+ <!-- hands -->
+ <path d="M220 273 193 248" stroke="#543b2f" stroke-width="11" stroke-linecap="round"/>
+ <path d="M220 273 288 220" stroke="#543b2f" stroke-width="10" stroke-linecap="round"/>
+ <circle cx="220" cy="273" r="16" fill="#5b3a28"/><circle cx="220" cy="273" r="9" fill="#d49a5c"/>
+</g>
+<g class="ring-lines" fill="none" stroke="#ff8c17" stroke-width="8" stroke-linecap="round"><path d="M37 78 15 58M53 51 42 22M387 78l22-20M371 51l11-29"/><path d="M18 125H3M422 125h15"/></g>
+</svg>
