@@ -23,30 +23,6 @@ document.addEventListener("click", (event) => {
 window.matchMedia("(min-width: 901px)").addEventListener("change", (e) => {
   if (e.matches) setMenu(false);
 });
-// Animate feature items only when their strip enters the viewport.
-// If IntersectionObserver is unavailable, the content remains visible.
-(() => {
-  const strip = document.querySelector(".hero-features");
-  if (
-    !strip ||
-    !("IntersectionObserver" in window) ||
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  )
-    return;
-  document.documentElement.classList.add("js-motion");
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          strip.classList.add("is-visible");
-          observer.unobserve(strip);
-        }
-      }
-    },
-    { threshold: 0.15 },
-  );
-  observer.observe(strip);
-})();
 
 // Seamless marquee: keep two identical, sufficiently wide halves.
 (() => {
@@ -181,36 +157,6 @@ window.matchMedia("(min-width: 901px)").addEventListener("change", (e) => {
   });
 })();
 
-// Espanita pricing: accessible tabs, independent of other site interactions.
-(() => {
-  const root = document.querySelector('.es-pricing');
-  if (!root) return;
-  const tabs = [...root.querySelectorAll('[data-es-tab]')];
-  const activate = (tab, focus = false) => {
-    tabs.forEach(button => {
-      const selected = button === tab;
-      button.classList.toggle('is-active', selected);
-      button.setAttribute('aria-selected', String(selected));
-      button.tabIndex = selected ? 0 : -1;
-      const panel = root.querySelector('#es-panel-' + button.dataset.esTab);
-      if (panel) panel.hidden = !selected;
-    });
-    if (focus) tab.focus();
-  };
-  tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => activate(tab));
-    tab.addEventListener('keydown', event => {
-      let next = index;
-      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
-      else if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
-      else if (event.key === 'Home') next = 0;
-      else if (event.key === 'End') next = tabs.length - 1;
-      else return;
-      event.preventDefault();
-      activate(tabs[next], true);
-    });
-  });
-})();
 
 // Reviews carousel: 3 phones on desktop, 1 on mobile; accessible buttons and keyboard.
 (() => {
